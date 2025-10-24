@@ -56,3 +56,20 @@ A visualização final com a comparação de todos os modelos está disponível 
 
 **Desenvolvedor**: Kamila Gomes  
 [LinkedIn](https://www.linkedin.com/in/kamila-gomes-b2a3b4333)
+
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Exemplo de dados de AUC ROC para três modelos
+model_names = ['Regressão Logística', 'Random Forest', 'SVM']
+auc_values = [0.80, 0.90, 0.85]
+
+plt.figure(figsize=(10,6))
+sns.barplot(x=model_names, y=auc_values, palette="Blues_d")
+plt.title('Comparação de AUC ROC dos Modelos')
+plt.ylabel('AUC ROC')
+plt.xlabel('Modelos')
+plt.tight_layout()
+plt.savefig('projeto/visualizacao/resultados_modelos.png')
+plt.show()
