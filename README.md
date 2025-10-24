@@ -30,17 +30,18 @@ O principal objetivo deste projeto é:
 ## Tecnologias Utilizadas
 
 - **Python 3.x**
-- **Bibliotecas**:
-  - **pandas** (para manipulação de dados)
-  - **numpy** (para operações matemáticas)
-  - **matplotlib e seaborn** (para visualização de dados)
-  - **scikit-learn** (para aprendizado de máquina)
-  - **imblearn** (para balanceamento de classes com SMOTE)
-  - **joblib** (para salvar modelos otimizados)
+  
+### **Bibliotecas:**
+
+- **pandas**: para manipulação de dados
+- **numpy**: para operações matemáticas e álgebra linear
+- **matplotlib** e **seaborn**: para visualização de dados
+- **scikit-learn**: para aprendizado de máquina, incluindo modelos como Regressão Logística, Random Forest e SVM
+- **imbalanced-learn**: para técnicas de balanceamento de classes, como SMOTE (Synthetic Minority Over-sampling Technique)
+- **joblib**: para salvar modelos otimizados e exportar métricas
+- **scipy**: para estatísticas e distribuições
   
 ## Requisitos
-
-Para rodar este projeto, é necessário ter o Python instalado, juntamente com as seguintes bibliotecas:
 
  -pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn joblib
 
