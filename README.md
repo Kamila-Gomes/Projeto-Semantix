@@ -1,70 +1,58 @@
-# Projeto-Semantix
-Ciência de dados - Projeto Parceria Semantix
-# Predição de Inadimplência de Cartões de Crédito
+# Documentação do Projeto: Predição de Inadimplência de Cartões de Crédito
 
-## Introdução
+## 1. Coleta de Dados
 
-Este projeto tem como objetivo prever a inadimplência de clientes de cartões de crédito utilizando técnicas de aprendizado de máquina. Com o aumento do número de clientes inadimplentes, é crucial para as instituições financeiras prever quais clientes podem não pagar suas faturas no prazo, a fim de mitigar riscos financeiros.
+O conjunto de dados utilizado neste projeto é o **UCI Credit Card Dataset**, que foi coletado pela Universidade de Ciência e Tecnologia de Taiwan (NTU). Ele contém informações de transações de clientes de cartões de crédito, incluindo variáveis como:
 
-Utilizamos o **dataset UCI Credit Card**, que contém informações sobre transações e características dos clientes, como limite de crédito, histórico de pagamentos, idade, estado civil e outros fatores financeiros. O modelo desenvolvido busca identificar padrões nesses dados e prever a inadimplência.
+- **LIMIT_BAL**: Limite de crédito do cliente
+- **SEX**: Sexo do cliente
+- **EDUCATION**: Nível educacional
+- **MARRIAGE**: Estado civil
+- **AGE**: Idade do cliente
+- **PAY_0 a PAY_6**: Histórico de pagamentos
+- **BILL_AMT1 a BILL_AMT6**: Valores das faturas do cartão
+- **PAY_AMT1 a PAY_AMT6**: Pagamentos realizados
 
-## Objetivo do Projeto
+A variável alvo é **default.payment.next.month**, onde **1** indica que o cliente será inadimplente no mês seguinte e **0** indica que ele pagará as faturas.
 
-O principal objetivo deste projeto é:
+## 2. Modelagem
 
-- **Prever a inadimplência de clientes de cartões de crédito** (1: inadimplente, 0: não inadimplente) usando algoritmos de aprendizado de máquina, como **Regressão Logística**, **Random Forest** e **SVM (Support Vector Machine)**.
-- Comparar o desempenho desses modelos utilizando métricas como **Acurácia**, **AUC ROC**, **Recall** e **F1-Score**.
-- Explorar técnicas como **SMOTE** para balanceamento de classes e **Otimização de Hiperparâmetros** para melhorar a performance dos modelos.
+### 2.1 Pré-processamento
 
-## Funcionalidades
+Antes de iniciar a modelagem, realizamos as seguintes etapas de pré-processamento:
 
-- **Pré-processamento de Dados**: Limpeza e normalização das variáveis, remoção de valores ausentes e transformação de variáveis categóricas.
-- **Visualização de Dados**: Análise exploratória com gráficos como boxplot e heatmap, para entender a distribuição e a correlação das variáveis.
-- **Modelagem e Avaliação**: Criação de modelos de aprendizado de máquina para prever a inadimplência e avaliação com métricas de performance (Acurácia, AUC ROC, Recall, F1-Score).
-- **Otimização de Modelos**: Uso de técnicas como **GridSearchCV** e **RandomizedSearchCV** para otimizar hiperparâmetros.
-- **Análise de Impacto das Variáveis**: Identificação das variáveis mais importantes para a previsão de inadimplência, com base no modelo de **Random Forest**.
-- **Matriz de Confusão**: Análise do desempenho dos modelos na classificação dos clientes.
-- **Análise de Desempenho por Segmento**: Análise do desempenho do modelo para diferentes segmentos de clientes (ex.: por sexo ou faixa etária).
-- **Otimização com SMOTE**: Aplicação de técnicas de **oversampling** para balanceamento da base de dados.
+- **Tratamento de valores nulos**: Verificamos se há valores ausentes e realizamos a imputação.
+- **Normalização dos dados**: Aplicamos o **StandardScaler** para normalizar as variáveis numéricas.
+- **Balanceamento das classes**: Utilizamos o **SMOTE** (Synthetic Minority Over-sampling Technique) para balancear as classes desbalanceadas.
 
-## Tecnologias Utilizadas
+### 2.2 Modelos Utilizados
 
-- **Python 3.x**
-  
-### **Bibliotecas:**
+Para este problema de classificação binária, treinamos três modelos diferentes:
 
-- **pandas**: para manipulação de dados
-- **numpy**: para operações matemáticas e álgebra linear
-- **matplotlib** e **seaborn**: para visualização de dados
-- **scikit-learn**: para aprendizado de máquina, incluindo modelos como Regressão Logística, Random Forest e SVM
-- **imbalanced-learn**: para técnicas de balanceamento de classes, como SMOTE (Synthetic Minority Over-sampling Technique)
-- **joblib**: para salvar modelos otimizados e exportar métricas
-- **scipy**: para estatísticas e distribuições
-  
-## Requisitos
+1. **Regressão Logística**: Um modelo simples, eficaz em problemas lineares.
+2. **Random Forest**: Um modelo de aprendizado de ensemble, ideal para capturar padrões não-lineares.
+3. **SVM**: Um modelo robusto, com bom desempenho em classificações de alta dimensionalidade.
 
- -pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn joblib
+### 2.3 Avaliação dos Modelos
 
-Como Executar o Projeto:
+Cada modelo foi avaliado utilizando as seguintes métricas:
 
-Clone este repositório:
+- **Acurácia**
+- **AUC ROC**
+- **Recall**
+- **F1-Score**
 
- -git clone https://github.com/seu-usuario/projeto-inadimplencia.git
+Comparamos os resultados de todos os modelos para determinar o melhor desempenho.
 
+## 3. Conclusões
 
-Navegue até o diretório do projeto:
+Após a análise dos resultados, concluímos que o **Random Forest** foi o modelo com melhor desempenho, especialmente em termos de **AUC ROC** e **Recall**, o que indica sua eficácia em prever inadimplentes corretamente.
 
- -cd projeto-inadimplencia
+O modelo **Random Forest** foi, portanto, o escolhido para a implementação final, e suas métricas de desempenho podem ser observadas na visualização fornecida.
 
+A visualização final com a comparação de todos os modelos está disponível no repositório.
 
-Instale os requisitos:
+---
 
- -pip install -r requirements.txt
-
-
-Execute o script de análise:
-
- -python main.py
-
- 👉 Este projeto foi desenvolvido por Kamila Gomes
-, conecte-se comigo! <a href="https://www.linkedin.com/in/kamila-gomes-b2a3b4333/" target="_blank"><img width="24" alt="LinkedIn logo initials" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/64px-LinkedIn_logo_initials.png"></a>
+**Desenvolvedor**: Kamila Gomes  
+[LinkedIn](https://www.linkedin.com/in/kamila-gomes-b2a3b4333)
